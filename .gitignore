@@ -1,0 +1,48 @@
+# ============================================================
+# ETF 资金看板 · GitHub 上传用 .gitignore
+# 原则：只传「源码 + 文档 + 静态配置」，绝不含 机密/凭据/运行时数据/日志。
+# ============================================================
+
+# ---- 机密 / 凭据（严禁入库）----
+mx_key.txt              # 管理员 MX key
+cloud_password.txt      # 云端强密码
+relay_config.json       # 本地→云端中继配置（含云端地址/口令相关信息）
+local_cookies.txt       # 登录 cookies
+user_keys.json          # 用户自带 key 库
+mx_budget.json          # 暗盘额度记账
+# .zcode-site 构建目录：stage/start.sh 内写有云端强密码（ETF_BOARD_PWD），必须整目录排除
+.zcode-site/
+.zcode-site.json
+# 本地放 GitHub PAT 用的文件（绝不入库）
+github_token.txt
+gh_token.txt
+
+# ---- 运行时数据 / 实例级缓存（非源码，且含用户数据）----
+data/
+_backup/
+.workbuddy/
+__pycache__/
+*.pyc
+
+# ---- 设计交接包（二进制、大）----
+etf-design-handoff.zip
+
+# ---- 日志 ----
+*.log
+
+# ---- 临时 / 探测 scratch ----
+_*.json
+_dk.json
+_ff.json
+_r.json
+_demo_data.json
+_design_demo_template.html
+
+# ---- 备份 / 生成物 ----
+site/backup/
+*.bak
+
+# ---- OS / 编辑器杂音 ----
+Thumbs.db
+.DS_Store
+%ZCODE_DATA_DIR%
